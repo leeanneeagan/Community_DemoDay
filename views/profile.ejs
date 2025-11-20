@@ -1,0 +1,97 @@
+<%- include('partials/header') -%>
+<div class="container">
+  <div class="row mt-5">
+      <div class="col-6">
+          <div class="card mb-4">
+            <div class="card-body">
+              <h4 class="card-title">👤 My Profile</h4>
+              <p><strong>Community Member:</strong> <%= user.userName %></p>
+              <p><strong>Email:</strong> <%= user.email %></p>
+              <div class="mt-3">
+                <span class="badge bg-success me-2"><i class="fas fa-check-circle"></i> Verified Member</span>
+              </div>
+              <a href="/logout" class="btn btn-outline-secondary mt-3">Logout</a>
+            </div>
+          </div>
+          
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">📊 My Impact</h5>
+              <p class="mb-1">Items shared: <strong>-</strong></p>
+              <p class="mb-1">Successful swaps: <strong>-</strong></p>
+              <p class="mb-0">Community thanks: <strong>-</strong></p>
+            </div>
+          </div>
+          
+          <div class="mt-4">
+            <h4>🎁 Share with Community</h4>
+            <form action="/post/createPost" enctype="multipart/form-data" method="POST">
+              <div class="mb-3">
+                <label for="offerType" class="form-label">What are you offering?</label>
+                <select class="form-select" id="offerType" name="offerType">
+                  <option value="">Select type...</option>
+                  <option value="item-give">Item to Give Away</option>
+                  <option value="item-swap">Item to Swap</option>
+                  <option value="skill">Skill to Share</option>
+                  <option value="help">Help/Service</option>
+                  <option value="volunteer">Volunteer Time</option>
+                </select>
+              </div>
+              
+              <div class="mb-3">
+                <label for="title" class="form-label">Title</label>
+                <input type="text" class="form-control" id="title" name="title" placeholder="Brief description">
+              </div>
+              
+              <div class="mb-3">
+                <label for="caption" class="form-label">Details</label>
+                <textarea class="form-control" id="caption" name="caption" rows="3" placeholder="Provide more information about what you're offering..."></textarea>
+              </div>
+              
+              <div class="mb-3">
+                <label for="location" class="form-label">Neighborhood/Area</label>
+                <input type="text" class="form-control" id="location" name="location" placeholder="General area (e.g., Downtown, North Side)">
+              </div>
+              
+              <div class="mb-3">
+                <label for="availability" class="form-label">Availability</label>
+                <input type="text" class="form-control" id="availability" name="availability" placeholder="When is this available?">
+              </div>
+              
+              <div class="mb-3">
+                <label for="imgUpload" class="form-label">Photo</label>
+                <input type="file" class="form-control" id="imageUpload" name="file">
+              </div>
+              
+              <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" id="guidelines" required>
+                <label class="form-check-label" for="guidelines">
+                  I agree to meet in safe public locations and follow community guidelines
+                </label>
+              </div>
+              
+              <button type="submit" class="btn btn-success" value="Upload">
+                <i class="fas fa-share"></i> Share with Community
+              </button>
+            </form>
+          </div>
+      </div>
+      <div class="col-6">
+        <h4 class="mb-3">My Active Listings</h4>
+        <ul class="row list-unstyled">
+        <% for(var i=0; i<posts.length; i++) {%>
+          <li class="col-6 justify-content-between mt-3">
+            <a href="/post/<%= posts[i]._id%>">
+              <img class="img-fluid rounded shadow-sm" src="<%= posts[i].image%>">
+            </a>
+          </li>
+        <% } %>
+        </ul>
+        <div class="row justify-content-center mt-5">
+          <a class="btn btn-primary" href="/feed">Browse Community Board</a>
+        </div>  
+      </div>  
+    </div>
+  </div>
+</div>
+<%- include('partials/footer') -%>

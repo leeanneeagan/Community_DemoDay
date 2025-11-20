@@ -1,0 +1,57 @@
+<%- include('partials/header') -%>
+
+<main class="container">
+  <div class="row justify-content-center">
+    <section class="col-6 mt-5">
+      <h3 class="text-center mb-3">Welcome Back!</h3>
+      <p class="text-center text-muted mb-4">Sign in to continue sharing with your community</p>
+      
+      <% if (locals.messages.errors) { %> <% messages.errors.forEach( el => { %>
+      <div class="alert alert-danger"><%= el.msg %></div>
+      <% }) %> <% } %> <% if (locals.messages.info) { %> <%
+      messages.info.forEach( el => { %>
+      <div class="alert alert-info"><%= el.msg %></div>
+      <% }) %> <% } %>
+      
+      <form action="/login" method="POST">
+        <div class="mb-3">
+          <label for="exampleInputEmail1" class="form-label">Email address</label>
+          <input
+            type="email"
+            class="form-control"
+            id="exampleInputEmail1"
+            aria-describedby="emailHelp"
+            name="email"
+          />
+        </div>
+        <div class="mb-3">
+          <label for="exampleInputPassword1" class="form-label">Password</label>
+          <input
+            type="password"
+            class="form-control"
+            id="exampleInputPassword1"
+            name="password"
+          />
+        </div>
+        <button type="submit" class="btn btn-success w-100">
+          <i class="fas fa-sign-in-alt"></i> Sign In
+        </button>
+      </form>
+      
+      <p class="text-center mt-3">
+        <small>New to the community? <a href="/signup">Join now</a></small>
+      </p>
+      
+      <div class="card bg-light mt-4">
+        <div class="card-body text-center">
+          <p class="mb-0 small">
+            <i class="fas fa-lightbulb text-warning"></i> 
+            <strong>Remember:</strong> This is a giving community. No items or services should be sold.
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<%- include('partials/footer') -%>

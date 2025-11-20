@@ -1,0 +1,59 @@
+<%- include('partials/header') -%>
+<div class="container">
+  <div class="row justify-content-center mt-5">
+    <div class="col-6">
+      <h2><%= post.title %></h2>
+      <img class="img-fluid rounded shadow" src="<%= post.image%>" />
+      <div class="row justify-content-between mt-3">
+        <form
+          class="col-auto"
+          action="/post/likePost/<%= post.id %>?_method=PUT"
+          method="POST"
+        >
+          <button class="btn btn-success" type="submit">
+            <i class="fas fa-hand-paper"></i> I'm Interested
+          </button>
+        </form>
+        <h5 class="col-auto text-success align-self-center">
+          <i class="fas fa-users"></i> <%= post.likes %> people interested
+        </h5>
+        <%if(post.user == user.id){ %>
+        <form
+          action="/post/deletePost/<%= post.id %>?_method=DELETE"
+          method="POST"
+          class="col-auto"
+        >
+          <button class="btn btn-outline-danger" type="submit">
+            <i class="fas fa-check-circle"></i> Mark as Fulfilled
+          </button>
+        </form>
+        <%}%>
+      </div>
+    </div>
+    <div class="col-3 mt-5">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">Details</h5>
+          <p class="card-text"><%= post.caption %></p>
+          
+          <!-- Additional community swap fields would go here -->
+          <hr>
+          <p class="mb-1"><strong>Status:</strong> <span class="badge bg-success">Available</span></p>
+          <p class="mb-1"><strong>Posted by:</strong> Community Member</p>
+          <p class="mb-0 text-muted small"><i class="fas fa-map-marker-alt"></i> Local pickup/meetup</p>
+        </div>
+      </div>
+      
+      <div class="alert alert-info mt-3" role="alert">
+        <strong><i class="fas fa-shield-alt"></i> Safety First:</strong> 
+        <small>Always meet in public places during daylight hours.</small>
+      </div>
+    </div>
+    <div class="col-9 mt-5">
+      <a class="btn btn-outline-primary" href="/profile">My Contributions</a>
+      <a class="btn btn-primary" href="/feed">Back to Community Board</a>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') -%>

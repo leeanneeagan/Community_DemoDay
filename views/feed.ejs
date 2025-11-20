@@ -1,0 +1,31 @@
+<%- include('partials/header') -%>
+  <div class="container">
+    <div class="row justify-content-center mt-4">
+      <div class="col-10">
+        <h2 class="text-center mb-4"> Community Board</h2>
+        <p class="text-center text-muted mb-4">Browse available items, skills, and volunteer opportunities</p>
+        
+       
+        <div class="mb-4">
+          <button class="btn btn-outline-secondary btn-sm me-2">All</button>
+          <button class="btn btn-outline-secondary btn-sm me-2">Items Available</button>
+          <button class="btn btn-outline-secondary btn-sm me-2">Skills Offered</button>
+          <button class="btn btn-outline-secondary btn-sm me-2">Help Needed</button>
+          <button class="btn btn-outline-secondary btn-sm">Volunteer Opportunities</button>
+        </div>
+      </div>
+    </div>
+    
+    <div class="row justify-content-center">
+      <ul class="row list-unstyled">
+        <% for(var i=0; i<posts.length; i++) {%>
+          <li class="col-6 justify-content-between mt-4">
+            <a href="/post/<%= posts[i]._id%>">
+              <img class="img-fluid rounded shadow-sm" src="<%= posts[i].image%>">
+            </a>
+          </li>
+        <% } %>
+        </ul>
+    </div>
+  </div>  
+<%- include('partials/footer') -%>

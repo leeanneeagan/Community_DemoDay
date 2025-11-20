@@ -1,0 +1,154 @@
+/* === COMMUNITY BOARD THEME === */
+
+/* Global Background */
+body {
+  background: #f8f3e8; /* Warm corkboard cream */
+  font-family: "Inter", sans-serif;
+}
+
+/* Card Styling */
+.card {
+  background: #fffdf9;
+  border-radius: 18px;
+  border: 1px solid #efe7d5;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Slight pin-style circle on top */
+.card::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  background: #d35e28;
+  border-radius: 50%;
+  position: absolute;
+  top: 10px;
+  left: calc(50% - 7px);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+}
+
+/* Headings */
+.card-title, h4 {
+  color: #3e3a36;
+  font-weight: 700;
+}
+
+/* Profile Text */
+p {
+  color: #5e564d;
+}
+
+/* Friendly Badge */
+.badge.bg-success {
+  background-color: #79b465 !important;
+  padding: 8px 14px;
+  font-size: 0.9rem;
+  border-radius: 10px;
+}
+
+/* Inputs */
+.form-control,
+.form-select {
+  border-radius: 12px;
+  border: 1px solid #d8cdb9;
+  background: #fffdf9;
+  padding: 12px;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #d35e28;
+  box-shadow: 0 0 0 3px rgba(211, 94, 40, 0.2);
+}
+
+/* Buttons */
+.btn-success {
+  background-color: #79b465 !important;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  padding: 12px 20px;
+}
+
+.btn-success:hover {
+  background-color: #6aa454 !important;
+}
+
+.btn-primary {
+  background-color: #d35e28 !important;
+  border-radius: 12px;
+  border: none;
+  font-weight: 600;
+  padding: 12px 20px;
+}
+
+.btn-primary:hover {
+  background-color: #b74f1f !important;
+}
+
+/* Listing Images = Polaroid style */
+.img-fluid {
+  border-radius: 12px;
+  background: #fffdf9;
+  padding: 6px;
+  border: 1px solid #e8dcc8;
+  box-shadow: 0 6px 10px rgba(0,0,0,0.12);
+  transition: transform 0.15s;
+}
+
+.img-fluid:hover {
+  transform: scale(1.03);
+}
+
+/* Listing grid */
+.list-unstyled li {
+  padding: 6px;
+}
+
+/* Polaroid size */
+.list-unstyled img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+}
+
+/* Section headers */
+h4.mb-3 {
+  font-size: 1.4rem;
+  border-bottom: 2px dashed #d8cdb9;
+  padding-bottom: 6px;
+  margin-bottom: 14px !important;
+}
+
+/* Form section title */
+.mt-4 h4 {
+  border-left: 6px solid #d35e28;
+  padding-left: 10px;
+}
+
+/* Corkboard pin for section */
+.mt-4 h4::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  background: #d35e28;
+  border-radius: 50%;
+  position: absolute;
+  margin-left: -20px;
+  margin-top: 4px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+  .col-6 {
+    width: 100% !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .list-unstyled li {
+    width: 100%;
+  }
+}
