@@ -1,154 +1,781 @@
-/* === COMMUNITY BOARD THEME === */
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Bowlby+One+SC&family=Luckiest+Guy&family=Passion+One:wght@700;900&display=swap');
 
-/* Global Background */
+/* ===== GLOBAL STYLES ===== */
+:root {
+    --comic-black: #222;
+    --comic-red: #ff4a4a;
+    --comic-blue: #2196F3;
+    --comic-green: #8BC34A;
+    --comic-yellow: #ffd600;
+    --comic-orange: #ffa700;
+    --comic-purple: #9b63ff;
+    --comic-pink: #ff6b9d;
+}
+
 body {
-  background: #f8f3e8; /* Warm corkboard cream */
-  font-family: "Inter", sans-serif;
+    background: #2196F3;
+    background-image: 
+        radial-gradient(circle, rgba(0,0,0,0.15) 1px, transparent 1px),
+        radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+    background-size: 20px 20px, 30px 30px;
+    background-position: 0 0, 15px 15px;
+    background-attachment: fixed;
+    font-family: 'Passion One', sans-serif;
+    color: var(--comic-black);
+    font-weight: 700;
 }
 
-/* Card Styling */
+/* ===== HEADER STYLES ===== */
+header {
+    position: relative;
+    padding: 2rem 0;
+}
+
+header h1 {
+    font-family: 'Bangers', cursive;
+    font-size: 4rem;
+    color: #f0f050;
+    text-shadow: 
+        3px 3px 0 var(--comic-black),
+        -1px -1px 0 var(--comic-black),
+        1px -1px 0 var(--comic-black),
+        -1px 1px 0 var(--comic-black),
+        1px 1px 0 var(--comic-black),
+        4px 4px 0 var(--comic-black);
+    letter-spacing: 2px;
+    margin-bottom: 0.5rem;
+    transform: rotate(-2deg);
+}
+
+header h1 a {
+    color: #ffc274;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+header h1 a:hover {
+    color: var(--comic-red);
+    animation: wobble 0.5s ease;
+}
+
+header span {
+    font-size: 1.2rem;
+    color: var(--comic-black);
+    text-shadow: 2px 2px 0 #fff;
+    font-family: 'Luckiest Guy', cursive;
+}
+
+/* ===== CARD STYLES (Comic Speech Bubbles) ===== */
 .card {
-  background: #fffdf9;
-  border-radius: 18px;
-  border: 1px solid #efe7d5;
-  box-shadow: 0 6px 12px rgba(0,0,0,0.08);
-  position: relative;
-  overflow: hidden;
+    background: #fff;
+    border: 4px solid var(--comic-black);
+    border-radius: 20px;
+    box-shadow: 
+        6px 6px 0 var(--comic-black),
+        inset 0 0 0 8px #fff;
+    transform: rotate(-1deg);
+    padding: 20px;
+    position: relative;
+    transition: all 0.3s ease;
+    overflow: visible;
 }
 
-/* Slight pin-style circle on top */
+.card:hover {
+    transform: rotate(0deg) translateY(-5px);
+    box-shadow: 
+        8px 8px 0 var(--comic-black),
+        inset 0 0 0 8px #8BC34A;
+}
+
+/* Comic-style texture overlay */
 .card::before {
-  content: "";
-  width: 14px;
-  height: 14px;
-  background: #d35e28;
-  border-radius: 50%;
-  position: absolute;
-  top: 10px;
-  left: calc(50% - 7px);
-  box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        repeating-linear-gradient(
+            45deg,
+            transparent,
+            transparent 10px,
+            rgba(0,0,0,0.02) 10px,
+            rgba(0,0,0,0.02) 20px
+        );
+    border-radius: 16px;
+    pointer-events: none;
+    z-index: 1;
 }
 
-/* Headings */
-.card-title, h4 {
-  color: #3e3a36;
-  font-weight: 700;
+/* Speech bubble tail variations */
+/* .card::after {
+    content: "";
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background: #fff;
+    border: 4px solid var(--comic-black);
+    border-top: none;
+    border-right: none;
+    bottom: -20px;
+    left: 30px;
+    transform: rotate(-45deg);
+    border-radius: 0 0 0 10px;
+} */
+
+/* Alternate bubble tails for variety */
+.card:nth-child(2)::after {
+    left: auto;
+    right: 30px;
+    transform: rotate(-135deg);
+    border-left: none;
+    border-bottom: none;
+    border-top: 4px solid var(--comic-black);
+    border-right: 4px solid var(--comic-black);
 }
 
-/* Profile Text */
-p {
-  color: #5e564d;
+.card:nth-child(3)::after {
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    bottom: -30px;
+    border: 4px solid var(--comic-black);
 }
 
-/* Friendly Badge */
-.badge.bg-success {
-  background-color: #79b465 !important;
-  padding: 8px 14px;
-  font-size: 0.9rem;
-  border-radius: 10px;
+.card:nth-child(3)::before {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 4px solid var(--comic-black);
+    background: #fff;
+    bottom: -50px;
+    left: 40px;
+    z-index: 2;
 }
 
-/* Inputs */
-.form-control,
-.form-select {
-  border-radius: 12px;
-  border: 1px solid #d8cdb9;
-  background: #fffdf9;
-  padding: 12px;
+/* Random rotations for dynamic look */
+.card:nth-child(odd) { transform: rotate(1deg); }
+.card:nth-child(even) { transform: rotate(-1.5deg); }
+.card:nth-child(3n) { transform: rotate(0.5deg); }
+
+.card-body {
+    padding: 1rem;
+    position: relative;
+    z-index: 2;
 }
 
-.form-control:focus,
-.form-select:focus {
-  border-color: #d35e28;
-  box-shadow: 0 0 0 3px rgba(211, 94, 40, 0.2);
+.card-title {
+    font-family: 'Bangers', cursive;
+    font-size: 2rem;
+    color: var(--comic-red);
+    text-shadow: 
+        2px 2px 0 var(--comic-black),
+        -1px -1px 0 var(--comic-black),
+        1px -1px 0 var(--comic-black),
+        -1px 1px 0 var(--comic-black);
+    margin-bottom: 1rem;
+    letter-spacing: 1px;
 }
 
-/* Buttons */
-.btn-success {
-  background-color: #79b465 !important;
-  border: none;
-  border-radius: 12px;
-  font-weight: 600;
-  padding: 12px 20px;
+/* ===== FORM STYLES ===== */
+.form-control, .form-select {
+    border: 3px solid var(--comic-black);
+    border-radius: 10px;
+    box-shadow: 4px 4px 0 var(--comic-black);
+    background: #fff;
+    font-family: 'Passion One', sans-serif;
+    font-weight: 700;
+    padding: 0.75rem 1rem;
+    font-size: 1.1rem;
+    color: var(--comic-black);
 }
 
-.btn-success:hover {
-  background-color: #6aa454 !important;
+.form-control:focus, .form-select:focus {
+    border-color: var(--comic-blue);
+    box-shadow: 
+        4px 4px 0 var(--comic-black),
+        0 0 0 3px var(--comic-yellow);
+    outline: none;
+    background: #fffef0;
+}
+
+.form-label {
+    font-family: 'Luckiest Guy', cursive;
+    margin-bottom: 0.5rem;
+    color: var(--comic-black);
+    font-size: 1.2rem;
+    text-shadow: 1px 1px 0 rgba(255,255,255,0.5);
+}
+
+.form-check-input {
+    border: 3px solid var(--comic-black);
+    width: 1.5em;
+    height: 1.5em;
+}
+
+.form-check-input:checked {
+    background-color: var(--comic-green);
+    border-color: var(--comic-black);
+}
+
+.form-check-label {
+    font-size: 1rem;
+    color: var(--comic-black);
+    font-weight: 500;
+}
+
+/* ===== BUTTON STYLES ===== */
+.btn {
+    border: 4px solid var(--comic-black) !important;
+    border-radius: 15px !important;
+    box-shadow: 5px 5px 0 var(--comic-black) !important;
+    font-weight: 500;
+    font-family: 'Bangers', cursive;
+    letter-spacing: 1px;
+    transform: rotate(-1deg);
+    padding: 0.75rem 1.5rem;
+    font-size: 1.3rem;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+}
+
+.btn:hover {
+    transform: rotate(0deg) translateY(-3px);
+    box-shadow: 7px 7px 0 var(--comic-black) !important;
+}
+
+.btn:active {
+    transform: rotate(0deg) translateY(2px);
+    box-shadow: 2px 2px 0 var(--comic-black) !important;
 }
 
 .btn-primary {
-  background-color: #d35e28 !important;
-  border-radius: 12px;
-  border: none;
-  font-weight: 600;
-  padding: 12px 20px;
+    background: var(--comic-blue) !important;
+    color: #fff !important;
+    text-shadow: 2px 2px 0 rgba(0,0,0,0.3);
 }
 
-.btn-primary:hover {
-  background-color: #b74f1f !important;
+.btn-success {
+    color: var(--comic-white) !important;
+    background: #8BC34A !important;
+    text-shadow: 2px 2px 0 rgba(0,0,0,0.3);
 }
 
-/* Listing Images = Polaroid style */
-.img-fluid {
-  border-radius: 12px;
-  background: #fffdf9;
-  padding: 6px;
-  border: 1px solid #e8dcc8;
-  box-shadow: 0 6px 10px rgba(0,0,0,0.12);
-  transition: transform 0.15s;
+.btn-danger, .btn-outline-danger {
+    background: var(--comic-red) !important;
+    color: #fff !important;
+    text-shadow: 2px 2px 0 rgba(0,0,0,0.3);
 }
 
-.img-fluid:hover {
-  transform: scale(1.03);
+.btn-outline-secondary {
+    background: #8BC34A !important;
+    color: var(--comic-black) !important;
 }
 
-/* Listing grid */
-.list-unstyled li {
-  padding: 6px;
+.btn-outline-primary {
+    background: #8BC34A !important;
+    color: var(--comic-white) !important;
 }
 
-/* Polaroid size */
-.list-unstyled img {
-  width: 100%;
-  height: 190px;
-  object-fit: cover;
+.btn-sm {
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
 }
 
-/* Section headers */
-h4.mb-3 {
-  font-size: 1.4rem;
-  border-bottom: 2px dashed #d8cdb9;
-  padding-bottom: 6px;
-  margin-bottom: 14px !important;
+/* ===== IMAGE STYLES ===== */
+img.shadow-sm, img.img-fluid {
+    border: 5px solid var(--comic-black);
+    border-radius: 15px;
+    box-shadow: 8px 8px 0 var(--comic-black);
+    background: #fff;
+    padding: 8px;
+    transform: rotate(-2deg);
+    transition: transform 0.3s ease;
 }
 
-/* Form section title */
-.mt-4 h4 {
-  border-left: 6px solid #d35e28;
-  padding-left: 10px;
+img.shadow-sm:hover, img.img-fluid:hover {
+    transform: rotate(0deg) scale(1.05);
+    box-shadow: 10px 10px 0 var(--comic-black);
 }
 
-/* Corkboard pin for section */
-.mt-4 h4::before {
-  content: "";
-  width: 12px;
-  height: 12px;
-  background: #d35e28;
-  border-radius: 50%;
-  position: absolute;
-  margin-left: -20px;
-  margin-top: 4px;
+/* Halftone effect overlay for images */
+img.shadow-sm::after, img.img-fluid::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        radial-gradient(circle, transparent 30%, rgba(0,0,0,0.1) 30%);
+    background-size: 4px 4px;
+    pointer-events: none;
 }
 
-/* Responsive adjustments */
-@media (max-width: 992px) {
-  .col-6 {
-    width: 100% !important;
-  }
+/* ===== FEED GRID STYLES ===== */
+.feed-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    grid-gap: 40px;
+    margin-top: 30px;
 }
 
-@media (max-width: 768px) {
-  .list-unstyled li {
+.feed-card {
+    background: #fff;
+    border: 5px solid var(--comic-black);
+    box-shadow: 8px 8px 0 var(--comic-black);
+    border-radius: 20px;
+    padding: 0;
+    transform: rotate(-1deg);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.feed-card:hover {
+    transform: rotate(0deg) translateY(-8px);
+    box-shadow: 12px 12px 0 var(--comic-black);
+}
+
+/* POW! BAM! style accent on hover */
+.feed-card::before {
+    content: "★";
+    position: absolute;
+    top: -15px;
+    right: -15px;
+    font-size: 3rem;
+    color: var(--comic-yellow);
+    text-shadow: 
+        2px 2px 0 var(--comic-black),
+        -1px -1px 0 var(--comic-black),
+        1px -1px 0 var(--comic-black),
+        -1px 1px 0 var(--comic-black);
+    opacity: 0;
+    transform: rotate(-15deg);
+    transition: all 0.3s ease;
+    z-index: 3;
+}
+
+.feed-card:hover::before {
+    opacity: 1;
+    top: 10px;
+    right: 10px;
+}
+
+.feed-img {
     width: 100%;
-  }
+    height: 200px;
+    object-fit: cover;
+    border: none;
+    border-bottom: 5px solid var(--comic-black);
+    border-radius: 0;
+    background: #fff;
+    padding: 0;
+    transform: none;
+}
+
+.feed-img:hover {
+    transform: scale(1.05);
+}
+
+.feed-card > div {
+    padding: 15px;
+}
+
+.feed-title {
+    margin: 12px 0 8px 0;
+    font-size: 1.4rem;
+    font-family: 'Luckiest Guy', cursive;
+    color: var(--comic-purple);
+    text-shadow: 
+        2px 2px 0 var(--comic-black),
+        -1px -1px 0 var(--comic-black),
+        1px -1px 0 var(--comic-black),
+        -1px 1px 0 var(--comic-black);
+}
+
+.feed-type {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+.feed-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+/* ===== ALERT STYLES ===== */
+.alert {
+    border: 4px solid var(--comic-black);
+    border-radius: 15px;
+    box-shadow: 6px 6px 0 var(--comic-black);
+    font-weight: 10;
+    font-family: 'Passion One', sans-serif;
+    font-size: 1.5rem;
+    position: relative;
+    overflow: visible;
+}
+
+/* Comic-style alert icons */
+.alert::before {
+    content: "!";
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 2rem;
+    font-family: 'Bangers', cursive;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 3px solid var(--comic-black);
+}
+
+.alert-success {
+    background: var(--comic-green) !important;
+    color: #fff !important;
+    padding-left: 65px;
+}
+
+.alert-success::before {
+    content: "✓";
+    background: #fff;
+    color: var(--comic-green);
+}
+
+.alert-danger {
+    background: var(--comic-red) !important;
+    color: #fff !important;
+    padding-left: 65px;
+}
+
+.alert-danger::before {
+    background: #fff;
+    color: var(--comic-red);
+}
+
+.alert-info {
+    background: var(--comic-blue) !important;
+    color: #fff !important;
+    padding-left: 65px;
+}
+
+.alert-info::before {
+    content: "i";
+    background: #fff;
+    color: var(--comic-blue);
+}
+
+.alert-warning {
+    background: var(--comic-yellow) !important;
+    color: var(--comic-black) !important;
+    padding-left: 65px;
+}
+
+.alert-warning::before {
+    background: var(--comic-black);
+    color: var(--comic-yellow);
+}
+
+/* ===== BADGE STYLES ===== */
+.badge {
+    border: 3px solid var(--comic-black);
+    border-radius: 10px;
+    padding: 0.5em 1em;
+    font-weight: 900;
+    font-family: 'Bangers', cursive;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    box-shadow: 3px 3px 0 var(--comic-black);
+}
+
+.bg-success {
+    background: var(--comic-green) !important;
+    color: #fff !important;
+}
+
+.bg-primary {
+    background: var(--comic-blue) !important;
+    color: #fff !important;
+}
+
+/* ===== EXPLOSION/IMPACT ANIMATION ===== */
+@keyframes explode {
+    0% { 
+        transform: scale(0.8) rotate(-5deg);
+        opacity: 0;
+    }
+    50% { 
+        transform: scale(1.1) rotate(2deg);
+        opacity: 1;
+    }
+    100% { 
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+@keyframes wobble {
+    0%, 100% { transform: rotate(-1deg); }
+    25% { transform: rotate(1deg); }
+    50% { transform: rotate(-1deg); }
+    75% { transform: rotate(1deg); }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px) rotate(-2deg); }
+    75% { transform: translateX(5px) rotate(2deg); }
+}
+
+.card.wobble {
+    animation: wobble 3s ease-in-out infinite;
+}
+
+/* ===== TEXT STYLES ===== */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Bangers', cursive;
+    font-weight: normal;
+    letter-spacing: 1px;
+}
+
+h1 { font-size: 3.5rem; }
+h2 { font-size: 2.5rem; }
+h3 { font-size: 2rem; }
+h4 { font-size: 1.75rem; }
+h5 { font-size: 1.5rem; }
+h6 { font-size: 1.25rem; }
+
+.text-muted {
+    color: #911de3 !important;
+    font-weight: 100;
+}
+
+/* ===== FIXED ANCHOR TAG STYLES ===== */
+a {
+    color: var(--comic-blue);
+    font-weight: 900;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: var(--comic-red);
+    text-decoration: none;
+}
+
+/* Prevent transform on regular links to avoid layout shifts */
+a:not(.btn):hover {
+    text-decoration: underline;
+}
+
+/* ===== COMIC TEXT EFFECTS ===== */
+.comic-text-pop {
+    font-family: 'Bangers', cursive;
+    color: var(--comic-yellow);
+    text-shadow: 
+        3px 3px 0 var(--comic-black),
+        -1px -1px 0 var(--comic-black),
+        1px -1px 0 var(--comic-black),
+        -1px 1px 0 var(--comic-black),
+        1px 1px 0 var(--comic-black);
+}
+
+.comic-text-pow {
+    font-family: 'Luckiest Guy', cursive;
+    color: var(--comic-red);
+    text-shadow: 
+        4px 4px 0 var(--comic-black),
+        -2px -2px 0 var(--comic-black),
+        2px -2px 0 var(--comic-black),
+        -2px 2px 0 var(--comic-black);
+}
+
+/* ===== LIST STYLES ===== */
+.list-unstyled {
+    list-style: none;
+    padding: 0;
+}
+
+/* ===== UTILITY CLASSES ===== */
+.bg-light {
+    background: #fff !important;
+    border: 4px solid var(--comic-black);
+    box-shadow: 6px 6px 0 var(--comic-black);
+}
+
+/* Comic panel effect */
+.comic-panel {
+    background: #fff;
+    border: 5px solid var(--comic-black);
+    box-shadow: 
+        inset 0 0 0 10px #fff,
+        inset 0 0 0 15px var(--comic-black),
+        10px 10px 0 var(--comic-black);
+    padding: 30px;
+    position: relative;
+}
+
+/* ===== SPEECH BUBBLE VARIATIONS ===== */
+.bubble-thought {
+    border-radius: 50% !important;
+}
+
+.bubble-shout {
+    clip-path: polygon(
+        10% 0%, 20% 5%, 30% 0%, 40% 5%, 50% 0%, 60% 5%, 70% 0%, 80% 5%, 90% 0%, 
+        95% 10%, 100% 20%, 95% 30%, 100% 40%, 95% 50%, 100% 60%, 95% 70%, 100% 80%, 95% 90%,
+        90% 95%, 80% 100%, 70% 95%, 60% 100%, 50% 95%, 40% 100%, 30% 95%, 20% 100%, 10% 95%,
+        5% 90%, 0% 80%, 5% 70%, 0% 60%, 5% 50%, 0% 40%, 5% 30%, 0% 20%, 5% 10%
+    );
+}
+
+/* ===== RESPONSIVE ADJUSTMENTS ===== */
+@media (max-width: 768px) {
+    .feed-grid {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        grid-gap: 25px;
+    }
+    
+    .card {
+        padding: 15px;
+    }
+    
+    header h1 {
+        font-size: 2.5rem;
+    }
+    
+    .btn {
+        font-size: 1.1rem;
+        padding: 0.6rem 1.2rem;
+    }
+    
+    .card-title {
+        font-size: 1.5rem;
+    }
+}
+
+/* ===== CONTAINER ADJUSTMENTS ===== */
+.container {
+    max-width: 1400px;
+}
+
+/* ===== MISC FIXES ===== */
+.btn-close {
+    border: 3px solid var(--comic-black);
+    border-radius: 50%;
+    background: var(--comic-red);
+    opacity: 1;
+    box-shadow: 3px 3px 0 var(--comic-black);
+    font-weight: 100;
+    font-size: 1.5rem;
+}
+
+.btn-close:hover {
+    background: #ff0000;
+    transform: scale(1.1) rotate(90deg);
+    box-shadow: 5px 5px 0 var(--comic-black);
+}
+
+/* Remove transform from images in posts to prevent stacking issues */
+.col-6 img.img-fluid {
+    transform: rotate(-1deg);
+    max-width: 100%;
+}
+
+/* Ensure form elements align properly */
+.form-check {
+    margin-bottom: 1rem;
+}
+
+/* Profile impact section */
+.card-body p {
+    color: var(--comic-black);
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+.card-body p strong {
+    color: var(--comic-red);
+    font-weight: 900;
+}
+
+/* Messages inbox styling */
+.feed-card h5 {
+    margin-bottom: 0.5rem;
+}
+
+.feed-card p {
+    margin-bottom: 0.75rem;
+    color: var(--comic-black);
+    font-weight: 700;
+}
+
+/* Post detail page adjustments */
+.col-3 .card {
+    margin-bottom: 1.5rem;
+}
+
+/* Button group spacing */
+.d-flex.gap-3 {
+    gap: 1.5rem !important;
+}
+
+/* Ensure proper spacing */
+.mt-3 { margin-top: 1rem !important; }
+.mt-4 { margin-top: 1.5rem !important; }
+.mt-5 { margin-top: 3rem !important; }
+.mb-3 { margin-bottom: 1rem !important; }
+.mb-4 { margin-bottom: 1.5rem !important; }
+.mb-5 { margin-bottom: 3rem !important; }
+
+/* ===== COMIC SOUND EFFECTS ===== */
+.sound-effect {
+    font-family: 'Bangers', cursive;
+    font-size: 3rem;
+    color: var(--comic-yellow);
+    text-shadow: 
+        4px 4px 0 var(--comic-black),
+        -2px -2px 0 var(--comic-black),
+        2px -2px 0 var(--comic-black),
+        -2px 2px 0 var(--comic-black);
+    transform: rotate(-5deg);
+    display: inline-block;
+}
+
+/* ===== HALFTONE PATTERN BACKGROUNDS ===== */
+.halftone-bg {
+    background-image: 
+        radial-gradient(circle, var(--comic-black) 1px, transparent 1px);
+    background-size: 8px 8px;
+}
+
+/* ===== ACTION LINES (Speed lines) ===== */
+.action-lines::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        repeating-linear-gradient(
+            -45deg,
+            transparent,
+            transparent 10px,
+            rgba(0,0,0,0.1) 10px,
+            rgba(0,0,0,0.1) 12px
+        );
+    pointer-events: none;
+    z-index: 1;
 }

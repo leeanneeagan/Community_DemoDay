@@ -1,9 +1,29 @@
 <%- include('partials/header') -%>
+
 <div class="container">
+  
+  <!-- Flash Messages -->
+  <% if(typeof success_msg !== 'undefined' && success_msg && success_msg.length > 0) { %>
+    <div class="alert alert-success alert-dismissible fade show mt-3" role="alert">
+      <%= success_msg %>
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+  <% } %>
+  
+  <% if(typeof error_msg !== 'undefined' && error_msg && error_msg.length > 0) { %>
+    <div class="alert alert-danger alert-dismissible fade show mt-3" role="alert">
+      <%= error_msg %>
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+  <% } %>
+
   <div class="row justify-content-center mt-5">
+
+    <!-- Main Post Column -->
     <div class="col-6">
       <h2><%= post.title %></h2>
-      <img class="img-fluid rounded shadow" src="<%= post.image%>" />
+      <img class="img-fluid rounded shadow-sm" src="<%= post.image %>" />
+
       <div class="row justify-content-between mt-3">
         <form
           class="col-auto"
@@ -14,10 +34,12 @@
             <i class="fas fa-hand-paper"></i> I'm Interested
           </button>
         </form>
+
         <h5 class="col-auto text-success align-self-center">
           <i class="fas fa-users"></i> <%= post.likes %> people interested
         </h5>
-        <%if(post.user == user.id){ %>
+
+        <% if(post.user == user.id){ %>
         <form
           action="/post/deletePost/<%= post.id %>?_method=DELETE"
           method="POST"
@@ -27,32 +49,66 @@
             <i class="fas fa-check-circle"></i> Mark as Fulfilled
           </button>
         </form>
-        <%}%>
+        <% } %>
       </div>
     </div>
+
+    <!-- Post Details Column -->
     <div class="col-3 mt-5">
-      <div class="card">
+      <div class="card feed-card">
         <div class="card-body">
           <h5 class="card-title">Details</h5>
           <p class="card-text"><%= post.caption %></p>
-          
-          <!-- Additional community swap fields would go here -->
           <hr>
           <p class="mb-1"><strong>Status:</strong> <span class="badge bg-success">Available</span></p>
           <p class="mb-1"><strong>Posted by:</strong> Community Member</p>
           <p class="mb-0 text-muted small"><i class="fas fa-map-marker-alt"></i> Local pickup/meetup</p>
         </div>
       </div>
-      
+
       <div class="alert alert-info mt-3" role="alert">
         <strong><i class="fas fa-shield-alt"></i> Safety First:</strong> 
         <small>Always meet in public places during daylight hours.</small>
       </div>
     </div>
-    <div class="col-9 mt-5">
+
+    <!-- Messaging Form Column -->
+    <div class="col-6 mt-5">
+      <% if(user && user.id !== post.user) { %>
+      <div class="card feed-card">
+        <div class="card-body">
+          <h5 class="card-title"><i class="fas fa-envelope"></i> Message the Poster</h5>
+          <form action="/message/send/<%= post.user %>" method="POST">
+            <div class="mb-2">
+              <textarea 
+                name="message" 
+                class="form-control" 
+                rows="4" 
+                placeholder="Write a message to the poster..." 
+                required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">
+              <i class="fas fa-paper-plane"></i> Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+      <% } else if(user && user.id === post.user) { %>
+        <p class="text-muted mt-2">This is your post. You can't message yourself.</p>
+      <% } else { %>
+        <p class="text-muted mt-2">Please <a href="/login">log in</a> to message the poster.</p>
+      <% } %>
+    </div>
+
+    <!-- Buttons at Bottom -->
+    <div class="col-12 mt-4 d-flex justify-content-center gap-3">
       <a class="btn btn-outline-primary" href="/profile">My Contributions</a>
+      <a class="btn btn-outline-success" href="/message">
+        <i class="fas fa-inbox"></i> Messages
+      </a>
       <a class="btn btn-primary" href="/feed">Back to Community Board</a>
     </div>
+
   </div>
 </div>
 

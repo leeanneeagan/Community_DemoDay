@@ -1,0 +1,51 @@
+<%- include('partials/header') -%>
+
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      
+      <!-- Flash Messages -->
+      <% if(typeof success_msg !== 'undefined' && success_msg && success_msg.length > 0) { %>
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+          <%= success_msg %>
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+      <% } %>
+      
+      <% if(typeof error_msg !== 'undefined' && error_msg && error_msg.length > 0) { %>
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+          <%= error_msg %>
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+      <% } %>
+
+      <div class="card feed-card">
+        <div class="card-body">
+          <h3 class="card-title"><i class="fas fa-reply"></i> Reply to <%= recipient.username %></h3>
+          
+          <form action="/message/send/<%= recipient._id %>" method="POST">
+            <div class="mb-3">
+              <label for="message" class="form-label">Your Message</label>
+              <textarea 
+                name="message" 
+                id="message"
+                class="form-control" 
+                rows="6" 
+                placeholder="Write your message..." 
+                required></textarea>
+            </div>
+            
+            <div class="d-flex gap-2">
+              <button type="submit" class="btn btn-primary">
+                <i class="fas fa-paper-plane"></i> Send Message
+              </button>
+              <a href="/message" class="btn btn-outline-secondary">Cancel</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') -%>

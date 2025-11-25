@@ -7,6 +7,7 @@ const MongoStore = require("connect-mongo")(session);
 const methodOverride = require("method-override");
 const flash = require("express-flash");
 const logger = require("morgan");
+const messageRoutes = require("./routes/message");
 
 const connectDB = require("./config/database");
 const mainRoutes = require("./routes/main");
@@ -26,8 +27,6 @@ app.set("view engine", "ejs");
 
 //Static Folder
 app.use(express.static("public"));
-
-
 
 //Body Parsing
 app.use(express.urlencoded({ extended: true }));
@@ -56,13 +55,21 @@ app.use(passport.session());
 //Use flash messages for errors, info, ect...
 app.use(flash());
 
+// Make flash messages and user available to all views
+app.use((req, res, next) => {
+  res.locals.success_msg = req.flash('success_msg');
+  res.locals.error_msg = req.flash('error_msg');
+  res.locals.error = req.flash('error');
+  res.locals.user = req.user || null;
+  next();
+});
+
 //Setup Routes For Which The Server Is Listening
 app.use("/", mainRoutes);
 app.use("/post", postRoutes);
+app.use("/message", messageRoutes);
 
 //Server Running
 app.listen(process.env.PORT, () => {
   console.log("Server is running, you better catch it!");
 });
-
-app.use(express.static(path.join(__dirname, "public")));
