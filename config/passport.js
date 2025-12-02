@@ -65,10 +65,17 @@ module.exports = (passport) => {
       let user;
       if (obj.type === "organization") {
         user = await Organization.findById(obj.id);
+        if (user) {
+          // CRITICAL: Add orgId property so createPost can reference it
+          user.orgId = user._id;
+          user.accountType = "organization";
+        }
       } else {
         user = await User.findById(obj.id);
+        if (user) {
+          user.accountType = "user";
+        }
       }
-      user.accountType = obj.type;
       return done(null, user);
     } catch (error) {
       return done(error);
