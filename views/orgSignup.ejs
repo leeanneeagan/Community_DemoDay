@@ -1,0 +1,218 @@
+<%- include('partials/header') -%>
+
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      
+      <h2 class="text-center mb-4">
+        <i class="fas fa-building text-primary"></i> Organization Sign Up
+      </h2>
+      
+      <p class="text-center text-muted mb-4">
+        Register your nonprofit or community organization to post volunteer opportunities
+      </p>
+
+      <!-- Info Alert -->
+      <div class="alert alert-info" role="alert">
+        <h5 class="alert-heading"><i class="fas fa-info-circle"></i> What You Get:</h5>
+        <ul class="mb-0">
+          <li>Ability to post volunteer opportunities</li>
+          <li>Connect with community members willing to help</li>
+          <li>Track volunteer engagement</li>
+          <li>Organization badge on all posts</li>
+        </ul>
+      </div>
+
+      <!-- Verification Notice -->
+      <div class="alert alert-warning" role="alert">
+        <strong><i class="fas fa-shield-alt"></i> Verification Required:</strong> 
+        All organization accounts are verified by our team before posting privileges are granted. 
+        This typically takes 1-2 business days.
+      </div>
+
+      <!-- Flash Messages -->
+      <% if(typeof error !== 'undefined' && error.length > 0) { %>
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+          <%= error %>
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+      <% } %>
+
+      <!-- Signup Form -->
+      <div class="card shadow">
+        <div class="card-body">
+          <form action="/signupOrg" method="POST">
+            
+            <h5 class="mb-3 text-primary">Organization Information</h5>
+            
+            <div class="mb-3">
+              <label for="organizationName" class="form-label">Organization Name *</label>
+              <input 
+                type="text" 
+                class="form-control" 
+                id="organizationName" 
+                name="organizationName" 
+                placeholder="e.g., Community Food Bank"
+                required>
+            </div>
+
+            <div class="mb-3">
+              <label for="taxIdNumber" class="form-label">Tax ID / EIN Number *</label>
+              <input 
+                type="text" 
+                class="form-control" 
+                id="taxIdNumber" 
+                name="taxIdNumber" 
+                placeholder="XX-XXXXXXX"
+                required>
+              <small class="text-muted">Required for verification. This information is kept confidential.</small>
+            </div>
+
+            <div class="mb-3">
+              <label for="description" class="form-label">Organization Description *</label>
+              <textarea 
+                class="form-control" 
+                id="description" 
+                name="description" 
+                rows="4" 
+                placeholder="Tell us about your organization's mission and activities..."
+                required></textarea>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="website" class="form-label">Website</label>
+                <input 
+                  type="url" 
+                  class="form-control" 
+                  id="website" 
+                  name="website" 
+                  placeholder="https://www.yourorg.org">
+              </div>
+              
+              <div class="col-md-6 mb-3">
+                <label for="phone" class="form-label">Phone Number *</label>
+                <input 
+                  type="tel" 
+                  class="form-control" 
+                  id="phone" 
+                  name="phone" 
+                  placeholder="(555) 123-4567"
+                  required>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="address" class="form-label">Organization Address *</label>
+              <input 
+                type="text" 
+                class="form-control" 
+                id="address" 
+                name="address" 
+                placeholder="123 Main St, City, State ZIP"
+                required>
+            </div>
+
+            <hr class="my-4">
+            
+            <h5 class="mb-3 text-primary">Primary Contact Information</h5>
+
+            <div class="mb-3">
+              <label for="contactPerson" class="form-label">Contact Person Name *</label>
+              <input 
+                type="text" 
+                class="form-control" 
+                id="contactPerson" 
+                name="contactPerson" 
+                placeholder="John Doe"
+                required>
+            </div>
+
+            <div class="mb-3">
+              <label for="email" class="form-label">Email Address *</label>
+              <input 
+                type="email" 
+                class="form-control" 
+                id="email" 
+                name="email" 
+                placeholder="contact@yourorg.org"
+                required>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="password" class="form-label">Password *</label>
+                <input 
+                  type="password" 
+                  class="form-control" 
+                  id="password" 
+                  name="password" 
+                  minlength="8"
+                  required>
+                <small class="text-muted">Minimum 8 characters</small>
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label for="confirmPassword" class="form-label">Confirm Password *</label>
+                <input 
+                  type="password" 
+                  class="form-control" 
+                  id="confirmPassword" 
+                  name="confirmPassword" 
+                  minlength="8"
+                  required>
+              </div>
+            </div>
+
+            <hr class="my-4">
+
+            <!-- Terms Agreement -->
+            <div class="mb-3">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="termsAgree" required>
+                <label class="form-check-label" for="termsAgree">
+                  I agree to the <a href="/guidelines" target="_blank">Community Guidelines</a> and 
+                  confirm that the information provided is accurate. I understand that my organization 
+                  will be verified before posting privileges are granted.
+                </label>
+              </div>
+            </div>
+
+            <div class="d-grid gap-2">
+              <button type="submit" class="btn btn-primary btn-lg">
+                <i class="fas fa-building"></i> Submit Application
+              </button>
+              <a href="/login" class="btn btn-outline-secondary">
+                Already have an account? Log in
+              </a>
+            </div>
+
+          </form>
+        </div>
+      </div>
+
+      <div class="text-center mt-4 mb-5">
+        <p class="text-muted">
+          <small>Questions? Contact us at <a href="mailto:organizations@example.com">organizations@example.com</a></small>
+        </p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  // Password matching validation
+  document.querySelector('form').addEventListener('submit', function(e) {
+    const password = document.getElementById('password').value;
+    const confirmPassword = document.getElementById('confirmPassword').value;
+    
+    if (password !== confirmPassword) {
+      e.preventDefault();
+      alert('Passwords do not match!');
+      document.getElementById('confirmPassword').focus();
+    }
+  });
+</script>
+
+<%- include('partials/footer') -%>

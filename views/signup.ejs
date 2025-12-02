@@ -18,14 +18,14 @@
                 
                 <form action="/signup" method="POST">
                     <div class="mb-3">
-                        <label for="userName" class="form-label">Community Name</label>
-                        <input type="text" class="form-control" id="userName" name="userName" placeholder="How should neighbors know you?">
+                        <label for="userName" class="form-label">Member Name</label>
+                        <input type="text" class="form-control" id="userName" name="userName" placeholder="What should neighbors call you?">
                         <small class="form-text text-muted">This will be visible to other community members</small>
                     </div>
                     <div class="mb-3">
                       <label for="exampleInputEmail1" class="form-label">Email address</label>
-                      <input type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" name="email">
-                      <div id="emailHelp" class="form-text">Used only for account security and notifications. Never shared.</div>
+                      <input type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" name="email" placeholder="Enter Your Email">
+                      <div id="emailHelp" class="form-text text-muted">Used only for account security and notifications. Never shared.</div>
                     </div>
                     <div class="mb-3">
                       <label for="password" class="form-label">Password</label>
@@ -51,9 +51,9 @@
                     
                     <div class="form-check mb-3">
                       <input class="form-check-input" type="checkbox" id="agreeGuidelines" required>
-                      <label class="form-check-input" for="agreeGuidelines">
+                      <p  for="agreeGuidelines">
                         I agree to follow the community guidelines
-                      </label>
+                      </p>
                     </div>
                     
                     <button type="submit" class="btn btn-success w-100">

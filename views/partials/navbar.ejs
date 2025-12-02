@@ -1,0 +1,23 @@
+<nav>
+  <div class="mb-4 feed-buttons d-flex align-items-center">
+    
+    <% if(currentPage !== 'messages') { %>
+      <a href="/message" class="btn btn-success">
+        <i class="fas fa-inbox"></i> Messages
+      </a>
+    <% } %>
+
+    <% if(currentPage !== 'profile') { %>
+      <a href="/profile" class="btn btn-success">
+        <i class="fas fa-home"></i> My Profile
+      </a>
+    <% } %>
+
+    <% if(currentPage !== 'feed') { %>
+      <a href="/feed" class="btn btn-success">
+        <i class="fas fa-hands-helping"></i> Community Board
+      </a>
+    <% } %>
+
+  </div>
+</nav>

@@ -1,0 +1,145 @@
+<%- include('partials/header') -%>
+
+<nav>
+  <div class="mb-4 feed-buttons d-flex align-items-center">
+    <a href="/message" class="btn btn-success">
+      <i class="fas fa-inbox"></i> Messages
+    </a>
+    <a href="/profile" class="btn btn-success">
+      <i class="fas fa-home"></i> My Profile
+    </a>
+    <a href="/feed" class="btn btn-success">
+      <i class="fas fa-hands-helping"></i> Community Board
+    </a>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="row mt-5">
+    <div class="col-6">
+      <!-- Organization Info Card -->
+      <div class="card mb-4">
+        <div class="card-body">
+          <h4 class="card-title">
+            <i class="fas fa-building text-primary"></i> <%= organization.organizationName %>
+          </h4>
+          
+          <% if(organization.isVerified) { %>
+            <span class="badge bg-success mb-3">
+              <i class="fas fa-check-circle"></i> Verified Organization
+            </span>
+          <% } else { %>
+            <span class="badge bg-warning text-dark mb-3">
+              <i class="fas fa-clock"></i> Pending Verification
+            </span>
+            <div class="alert alert-warning" role="alert">
+              <small>
+                <strong>Your account is pending verification.</strong> 
+                You will be able to post volunteer opportunities once our team verifies your organization.
+              </small>
+            </div>
+          <% } %>
+          
+          <p class="mb-1"><strong>Contact Person:</strong> <%= organization.contactPerson %></p>
+          <p class="mb-1"><strong>Email:</strong> <%= organization.email %></p>
+          <p class="mb-1"><strong>Phone:</strong> <%= organization.phone %></p>
+          <% if(organization.website) { %>
+            <p class="mb-1"><strong>Website:</strong> <a href="<%= organization.website %>" target="_blank"><%= organization.website %></a></p>
+          <% } %>
+          <p class="mb-3"><strong>Address:</strong> <%= organization.address %></p>
+          
+          <div class="border-top pt-3">
+            <p class="mb-0"><strong>About Us:</strong></p>
+            <p class="text-muted"><%= organization.description %></p>
+          </div>
+          
+          <a href="/logout" class="btn btn-outline-secondary mt-3">Logout</a>
+        </div>
+      </div>
+      
+      <!-- Impact Stats Card -->
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">📊 Organization Impact</h5>
+          <p class="mb-1">Volunteer opportunities posted: <strong><%= posts.length %></strong></p>
+          <p class="mb-1">Total volunteers engaged: <strong>-</strong></p>
+          <p class="mb-0">Total volunteer hours: <strong>-</strong></p>
+        </div>
+      </div>
+      
+      <!-- Post Volunteer Opportunity -->
+      <% if(organization.isVerified) { %>
+        <div class="mt-4">
+          <h4>Post Volunteer Opportunity</h4>
+          <form action="/post/createPost" enctype="multipart/form-data" method="POST">
+            <div class="mb-3">
+              <label for="title" class="form-label">Opportunity Title</label>
+              <input type="text" class="form-control" id="title" name="title" 
+                placeholder="e.g., Food Bank Volunteers Needed" required>
+            </div>
+            
+            <input type="hidden" name="category" value="Volunteer Opportunities">
+            
+            <div class="mb-3">
+              <label for="caption" class="form-label">Description</label>
+              <textarea class="form-control" id="caption" name="caption" rows="4"
+                placeholder="Describe the volunteer opportunity, time commitment, requirements, etc." required></textarea>
+            </div>
+            
+            <div class="mb-3">
+              <label for="imageUpload" class="form-label">Image</label>
+              <input type="file" class="form-control" id="imageUpload" name="file" required>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">
+              <i class="fas fa-bullhorn"></i> Post Opportunity
+            </button>
+          </form>
+        </div>
+      <% } else { %>
+        <div class="mt-4 card border-warning">
+          <div class="card-body">
+            <h5 class="card-title text-warning">
+              <i class="fas fa-lock"></i> Posting Locked
+            </h5>
+            <p class="mb-0">
+              You'll be able to post volunteer opportunities once your organization is verified. 
+              We'll send you an email notification when verification is complete.
+            </p>
+          </div>
+        </div>
+      <% } %>
+    </div>
+    
+    <!-- Active Opportunities -->
+    <div class="col-6">
+      <h4 class="mb-3">
+        <i class="fas fa-hands-helping"></i> Active Volunteer Opportunities
+      </h4>
+      
+      <% if(posts.length === 0) { %>
+        <div class="alert alert-info">
+          <p class="mb-0">No volunteer opportunities posted yet. Create your first opportunity to get started!</p>
+        </div>
+      <% } else { %>
+        <ul class="row list-unstyled">
+          <% for(var i=0; i<posts.length; i++) { %>
+            <li class="col-6 justify-content-between mt-3">
+              <a href="/post/<%= posts[i]._id %>">
+                <img class="img-fluid rounded shadow-sm" src="<%= posts[i].image %>">
+                <div class="mt-2">
+                  <h6><%= posts[i].title %></h6>
+                  <small class="text-muted">
+                    <i class="fas fa-users"></i> <%= posts[i].likesCount || 0 %> interested
+                  </small>
+                </div>
+              </a>
+            </li>
+          <% } %>
+        </ul>
+      <% } %>
+    </div>  
+  </div>
+</div>
+
+<%- include('partials/footer') -%>

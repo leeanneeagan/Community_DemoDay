@@ -1,45 +1,56 @@
 <%- include('partials/header') -%>
-  <div class="container">
-    <div class="row justify-content-center mt-4">
-      <div class="col-10">
-        <h2 class="text-center mb-4">Bringing Back the Village, One Neighbor at a Time.</h2>
-        <h5 class="text-center text-muted mb-4">Browse available items, skills, and volunteer opportunities</h5>
-        
-       
-       <div class="mb-4 feed-buttons d-flex justify-content-between align-items-center">
-          <div>
-            <button class="btn btn-outline-secondary btn-sm me-2">All</button>
-            <button class="btn btn-outline-secondary btn-sm me-2">Items Available</button>
-            <button class="btn btn-outline-secondary btn-sm me-2">Skills Offered</button>
-            <button class="btn btn-outline-secondary btn-sm me-2">Help Needed</button>
-            <button class="btn btn-outline-secondary btn-sm">Volunteer Opportunities</button>
-            
-          </div>
-          
-          <!-- Messages Button -->
-          <a href="/message" class="btn btn-success">
-            <i class="fas fa-inbox"></i> Messages
-          </a>
 
-           <a href="/profile" class="btn btn-success">
-            <i class="fas fa-home"></i>My Profile
-          </a>
+<nav>
+  <div class="mb-4 feed-buttons d-flex align-items-center">
+    <a href="/message" class="btn btn-success">
+      <i class="fas fa-inbox"></i> Messages
+    </a>
+    <a href="/profile" class="btn btn-success">
+      <i class="fas fa-home"></i> My Profile
+    </a>
+    <a href="/feed" class="btn btn-success">
+      <i class="fas fa-hands-helping"></i> Community Board
+    </a>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="row justify-content-center mt-4">
+    <div class="col-10">
+      <h2 class="text-center mb-4">Bringing Back the Village, One Neighbor at a Time.</h2>
+      <h5 class="text-center text-muted mb-4">Browse available items, skills, and volunteer opportunities</h5>
+      
+      <div class="mb-4 feed-buttons d-flex justify-content-center align-items-center">
+        <div>
+          <a href="/feed" class="btn btn-outline-secondary btn-sm me-2 <%= currentCategory === 'All' ? 'active' : '' %>">All</a>
+          <a href="/feed?category=Items Available" class="btn btn-outline-secondary btn-sm me-2 <%= currentCategory === 'Items Available' ? 'active' : '' %>">Items Available</a>
+          <a href="/feed?category=Skills Offered" class="btn btn-outline-secondary btn-sm me-2 <%= currentCategory === 'Skills Offered' ? 'active' : '' %>">Skills Offered</a>
+          <a href="/feed?category=Help Needed" class="btn btn-outline-secondary btn-sm me-2 <%= currentCategory === 'Help Needed' ? 'active' : '' %>">Help Needed</a>
+          <a href="/feed?category=Volunteer Opportunities" class="btn btn-outline-secondary btn-sm <%= currentCategory === 'Volunteer Opportunities' ? 'active' : '' %>">Volunteer Opportunities</a>
         </div>
       </div>
     </div>
-    
-<div class="row justify-content-center">
-  <div class="col-11">
-    <div class="feed-grid">
-      <% for (var i = 0; i < posts.length; i++) { %>
-        <div class="feed-card">
-          <a href="/post/<%= posts[i]._id %>">
-            <img class="feed-img" src="<%= posts[i].image %>" alt="">
-          </a>
-          <h5 class="feed-title mt-2"><%= posts[i].title %></h5>
-          <p class="feed-type"><%= posts[i].category %></p>
-        </div>
-      <% } %>
+  </div>
+  
+  <div class="row justify-content-center">
+    <div class="col-11">
+      <div class="feed-grid">
+        <% if(posts.length > 0) { %>
+          <% for (var i = 0; i < posts.length; i++) { %>
+            <div class="feed-card">
+              <a href="/post/<%= posts[i]._id %>">
+                <img class="feed-img" src="<%= posts[i].image %>" alt="">
+              </a>
+              <h5 class="feed-title mt-2"><%= posts[i].title %></h5>
+              <p class="feed-type"><%= posts[i].category %></p>
+            </div>
+          <% } %>
+        <% } else { %>
+          <div class="text-center w-100">
+            <p class="text-muted">No posts found in this category.</p>
+          </div>
+        <% } %>
+      </div>
     </div>
   </div>
 </div>

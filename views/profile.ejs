@@ -1,4 +1,19 @@
 <%- include('partials/header') -%>
+
+<nav>
+  <div class="mb-4 feed-buttons d-flex align-items-center">
+    <a href="/message" class="btn btn-success">
+      <i class="fas fa-inbox"></i> Messages
+    </a>
+    <a href="/profile" class="btn btn-success">
+      <i class="fas fa-home"></i> My Profile
+    </a>
+    <a href="/feed" class="btn btn-success">
+      <i class="fas fa-hands-helping"></i> Community Board
+    </a>
+  </div>
+</nav>
+
 <div class="container">
   <div class="row mt-5">
       <div class="col-6">
@@ -26,52 +41,52 @@
           
           <div class="mt-4">
             <h4>Share with Community</h4>
-            <form action="/post/createPost" enctype="multipart/form-data" method="POST">
+            <form action="/post/createPost" enctype="multipart/form-data" method="POST" id="postForm">
               <div class="mb-3">
-                <label for="offerType" class="form-label">What are you offering?</label>
-                <select class="form-select" id="offerType" name="offerType">
-                  <option value="">Select type...</option>
-                  <option value="item-give">Item to Give Away</option>
-                  <option value="item-swap">Item to Swap</option>
-                  <option value="skill">Skill to Share</option>
-                  <option value="help">Help/Service</option>
-                  <option value="volunteer">Volunteer Time</option>
+                <label for="title" class="form-label">Title</label>
+                <input type="text" class="form-control" id="title" name="title" required>
+              </div>
+              
+              <div class="mb-3">
+                <label for="category" class="form-label">Category</label>
+                <select class="form-control" id="category" name="category" required>
+                  <option value="">Select a category...</option>
+                  <option value="Items Available">Items Available</option>
+                  <option value="Skills Offered">Skills Offered</option>
+                  <option value="Help Needed">Help Needed</option>
+                  <option value="Volunteer Opportunities">Volunteer Opportunities</option>
                 </select>
               </div>
               
               <div class="mb-3">
-                <label for="title" class="form-label">Title</label>
-                <input type="text" class="form-control" id="title" name="title" placeholder="Brief description">
+                <label for="caption" class="form-label">Description</label>
+                <textarea class="form-control" id="caption" name="caption" required></textarea>
               </div>
               
               <div class="mb-3">
-                <label for="caption" class="form-label">Details</label>
-                <textarea class="form-control" id="caption" name="caption" rows="3" placeholder="Provide more information about what you're offering..."></textarea>
+                <label for="imageUpload" class="form-label">Image</label>
+                <input type="file" class="form-control" id="imageUpload" name="file" required>
               </div>
               
+              <!-- Community Guidelines Agreement -->
               <div class="mb-3">
-                <label for="location" class="form-label">Neighborhood/Area</label>
-                <input type="text" class="form-control" id="location" name="location" placeholder="General area (e.g., Downtown, North Side)">
+                <div class="card border-warning">
+                  <div class="card-body">
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" id="guidelinesAgree" required>
+                      <label class="form-check-label" for="guidelinesAgree">
+                        <strong>I agree to follow the <a href="/guidelines" target="_blank">Community Guidelines</a></strong>
+                      </label>
+                    </div>
+                    <small class="text-muted">
+                      By posting, you agree to share items responsibly, meet safely in public places, 
+                      and treat all community members with respect.
+                    </small>
+                  </div>
+                </div>
               </div>
               
-              <div class="mb-3">
-                <label for="availability" class="form-label">Availability</label>
-                <input type="text" class="form-control" id="availability" name="availability" placeholder="When is this available?">
-              </div>
-              
-              <div class="mb-3">
-                <label for="imgUpload" class="form-label">Photo</label>
-                <input type="file" class="form-control" id="imageUpload" name="file">
-              </div>
-              
-              <div class="form-check mb-3">
-                <input class="form-check-input" type="checkbox" id="guidelines" required>
-                <label class="form-check-label" for="guidelines">
-                  I agree to meet in safe public locations and follow community guidelines
-                </label>
-              </div>
-              
-              <button type="submit" class="btn btn-success" value="Upload">
+              <button type="submit" class="btn btn-primary" id="submitBtn">
                 <i class="fas fa-share"></i> Share with Community
               </button>
             </form>
@@ -88,11 +103,29 @@
           </li>
         <% } %>
         </ul>
-        <div class="row justify-content-center mt-5">
-          <a class="btn btn-primary" href="/feed">Browse Community Board</a>
-        </div>  
       </div>  
     </div>
   </div>
 </div>
+
+<script>
+  // Ensure guidelines checkbox is checked before submitting
+  document.getElementById('postForm').addEventListener('submit', function(e) {
+    const checkbox = document.getElementById('guidelinesAgree');
+    if (!checkbox.checked) {
+      e.preventDefault();
+      alert('Please agree to the Community Guidelines before posting.');
+      checkbox.focus();
+    }
+  });
+  
+  // Enable/disable submit button based on checkbox
+  document.getElementById('guidelinesAgree').addEventListener('change', function() {
+    const submitBtn = document.getElementById('submitBtn');
+    if (this.checked) {
+      submitBtn.classList.remove('disabled');
+    }
+  });
+</script>
+
 <%- include('partials/footer') -%>

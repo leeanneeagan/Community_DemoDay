@@ -563,7 +563,7 @@ h6 { font-size: 1.25rem; }
 
 /* ===== FIXED ANCHOR TAG STYLES ===== */
 a {
-    color: var(--comic-blue);
+    color: var(--comic-red);
     font-weight: 900;
     text-decoration: none;
     transition: color 0.2s ease;

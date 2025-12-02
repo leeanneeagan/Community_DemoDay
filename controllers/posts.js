@@ -10,22 +10,51 @@ module.exports = {
       console.log(err);
     }
   },
+  
   getFeed: async (req, res) => {
     try {
-      const posts = await Post.find().sort({ createdAt: "desc" }).lean();
-      res.render("feed.ejs", { posts: posts });
+      const category = req.query.category; // Get category from query params
+      
+      let filter = {};
+      if (category && category !== 'All') {
+        filter.category = category;
+      }
+      
+      const posts = await Post.find(filter)
+        .populate('user', 'userName')
+        .sort({ createdAt: "desc" })
+        .lean();
+        
+      res.render("feed.ejs", { 
+        posts: posts, 
+        user: req.user,
+        currentCategory: category || 'All'
+      });
     } catch (err) {
       console.log(err);
     }
   },
+  
   getPost: async (req, res) => {
     try {
-      const post = await Post.findById(req.params.id);
+      const post = await Post.findById(req.params.id)
+        .populate('user')
+        .populate('likes', 'userName');
+      
+      // Check if post exists
+      if (!post) {
+        req.flash('error_msg', 'Post not found');
+        return res.redirect('/feed');
+      }
+      
       res.render("post.ejs", { post: post, user: req.user });
     } catch (err) {
       console.log(err);
+      req.flash('error_msg', 'Error loading post');
+      res.redirect('/feed');
     }
   },
+  
   createPost: async (req, res) => {
     try {
       // Upload image to cloudinary
@@ -36,7 +65,9 @@ module.exports = {
         image: result.secure_url,
         cloudinaryId: result.public_id,
         caption: req.body.caption,
-        likes: 0,
+        category: req.body.category, // Add category from form
+        likes: [],
+        likesCount: 0,
         user: req.user.id,
       });
       console.log("Post has been added!");
@@ -45,20 +76,40 @@ module.exports = {
       console.log(err);
     }
   },
+
   likePost: async (req, res) => {
     try {
-      await Post.findOneAndUpdate(
-        { _id: req.params.id },
-        {
-          $inc: { likes: 1 },
-        }
-      );
-      console.log("Likes +1");
+      const post = await Post.findById(req.params.id);
+      
+      // Check if user already liked
+      if (post.likes.includes(req.user.id)) {
+        // Remove like (unlike)
+        await Post.findOneAndUpdate(
+          { _id: req.params.id },
+          {
+            $pull: { likes: req.user.id },
+            $inc: { likesCount: -1 }
+          }
+        );
+        console.log("Interest removed");
+      } else {
+        // Add like
+        await Post.findOneAndUpdate(
+          { _id: req.params.id },
+          {
+            $push: { likes: req.user.id },
+            $inc: { likesCount: 1 }
+          }
+        );
+        console.log("Interest added");
+      }
+      
       res.redirect(`/post/${req.params.id}`);
     } catch (err) {
       console.log(err);
     }
   },
+
   deletePost: async (req, res) => {
     try {
       // Find post by id

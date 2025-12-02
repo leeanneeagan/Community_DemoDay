@@ -7,17 +7,28 @@ const PostSchema = new mongoose.Schema({
   },
   image: {
     type: String,
-    required: true,
+    require: true,
   },
   cloudinaryId: {
     type: String,
-    required: true,
+    require: true,
   },
   caption: {
     type: String,
     required: true,
   },
-  likes: {
+  category: {
+    type: String,
+    enum: ['Items Available', 'Skills Offered', 'Help Needed', 'Volunteer Opportunities'],
+    required: true,
+  },
+  likes: [
+    {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+    }
+  ],
+  likesCount: {
     type: Number,
     default: 0,
   },
