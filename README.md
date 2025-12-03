@@ -1,4 +1,4 @@
-# 🌟 Skill Swap
+# HEY Neighbor!👋
 
 **Skill Swap** is a full-stack web application designed to help people **connect with their local community** to trade skills, volunteer, or barter services. Users can create an account, post opportunities, and interact with others in their area — all in one convenient and secure platform.
 
